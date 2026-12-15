@@ -115,7 +115,7 @@ void flamel::close_link () {
 
 
 void flamel::init_link () {
-  CAEN_DGTZ_ConnectionType link_type = sibilla::evoke ()("usb-link") ? CAEN_DGTZ_USB : CAEN_DGTZ_PCI_OpticalLink;
+  CAEN_DGTZ_ConnectionType link_type = sibilla::evoke ()("usb-link") ? CAEN_DGTZ_USB : CAEN_DGTZ_OpticalLink;
   int link_id = sibilla::evoke ()["link-number"].as<int>();
   int node_id = sibilla::evoke ()["node-number"].as<int>();
   uint32_t vme_base = sibilla::evoke ()["vme-base"].as<uint32_t>();
