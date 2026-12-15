@@ -1,10 +1,15 @@
-CXXFLAGS = -I${CAENDIGITIZER_INC} -I${CAENFELIB_INC} -I${BOOST_INC} $(shell root-config --cflags |sed s/c..11/c++0x/) -g -Wall
-LDLIBS = -L${CAENDIGITIZER_LIB} -L${CAENCOMM_LIB} -L${CAENVME_LIB} -L${CAENFELIB_LIB} -lCAENDigitizer -lCAENComm -lCAENVME -lCAEN_FELib -L${BOOST_LIB} -lboost_program_options $(shell root-config --glibs) -lsndfile -g
-CC = g++
+OBJS = flamel.o stgermain.o main.o attila.o sibilla.o evaristo.o giotto.o omero.o
+
+CXXFLAGS := $(addprefix -I,${CAEN_INC} ${BOOST_INC}) $(shell root-config --cflags) -O2 -g -Wall -MMD -MP
+LDFLAGS := $(addprefix -L,${CAEN_LIB} ${BOOST_LIB}) -g
+LDLIBS := -lCAENDigitizer -lCAENComm -lCAENVME -lCAEN_FELib -lboost_program_options $(shell root-config --glibs) -lsndfile
+LINK.o = $(CXX) $(LDFLAGS) $(TARGET_ARCH)
 
 all: flamel
 
-flamel: flamel.o stgermain.o main.o attila.o sibilla.o evaristo.o giotto.o omero.o
+flamel: $(OBJS)
 
 clean:
-	rm -f flamel flamel.o stgermain.o main.o attila.o sibilla.o evaristo.o giotto.o omero.o
+	rm -f flamel $(OBJS) $(OBJS:.o=.d)
+
+-include $(OBJS:.o=.d)
