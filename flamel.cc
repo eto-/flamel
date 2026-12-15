@@ -115,14 +115,17 @@ void flamel::close_link () {
 
 
 void flamel::init_link () {
-  CAEN_DGTZ_ConnectionType link_type = sibilla::evoke ()("usb-link") ? CAEN_DGTZ_USB : CAEN_DGTZ_OpticalLink;
+  const std::map<std::string, CAEN_DGTZ_ConnectionType> link_types = { { "usb2", CAEN_DGTZ_USB }, { "pci", CAEN_DGTZ_OpticalLink }, { "usb3", CAEN_DGTZ_USB_A4818 } };
+  std::string link_name = sibilla::evoke ()["link-type"].as<std::string>();
+  if (!link_types.count (link_name)) ATTILA << " unknown link-type: " << link_name;
+  CAEN_DGTZ_ConnectionType link_type = link_types.at (link_name);
   int link_id = sibilla::evoke ()["link-number"].as<int>();
   int node_id = sibilla::evoke ()["node-number"].as<int>();
   uint32_t vme_base = sibilla::evoke ()["vme-base"].as<uint32_t>();
-  CAEN_DGTZ_ErrorCode err = CAEN_DGTZ_OpenDigitizer (link_type, link_id, node_id, vme_base, &handle_);
-  if (err != CAEN_DGTZ_Success) ATTILA << " CAEN_DGTZ_OpenDigitizer(" << link_type << "," << link_id << "," << node_id << "," << vme_base << "): " << caen_error (err);
+  CAEN_DGTZ_ErrorCode err = CAEN_DGTZ_OpenDigitizer2 (link_type, &link_id, node_id, vme_base, &handle_);
+  if (err != CAEN_DGTZ_Success) ATTILA << " CAEN_DGTZ_OpenDigitizer2(" << link_type << "," << link_id << "," << node_id << "," << vme_base << "): " << caen_error (err);
 
-  if (sibilla::evoke ()("usb-link") || vme_base != 0) wait_irq_ = false;
+  if (link_type == CAEN_DGTZ_USB || vme_base != 0) wait_irq_ = false;
 
   err = CAEN_DGTZ_Reset (handle_);
   if (err != CAEN_DGTZ_Success) ATTILA << " CAEN_DGTZ_Reset(" << handle_ << "):" << caen_error (err);

@@ -14,7 +14,7 @@ sibilla::sibilla (): desc_() {
 
   po::options_description link("link options");
   link.add_options()
-    ("usb-link,U", "usb link type")
+    ("link-type,l", po::value<std::string>()->default_value("pci"), "link type: usb2 (DT57xx/N67xx, V1718/V3718), pci (A2818/A3818/A5818), usb3 (A4818)")
     ("link-number,L", po::value<int>()->default_value(0), "link number")
     ("node-number,N", po::value<int>()->default_value(0), "node number")
     ("vme-base,V", po::value<u_int32_t>()->default_value(0), "VME base address")
