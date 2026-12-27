@@ -11,7 +11,9 @@ electronics: one command starts a run, one file contains all of it.
 - Two readout backends behind the same interface:
   - digitizers of the x7xx series with waveform recording firmware, through
     the CAENDigitizer library (USB, optical link, VME);
-  - the V2740, over the network, through the CAEN FELib library.
+  - the open FPGA digitizers of the x27xx series, over the network, through
+    the CAEN FELib library. Written for the V2740, it should also work on the
+    others, V2751 included.
 - External, software and threshold trigger, with majority among channels.
 - Threshold and DC offset for each channel.
 - Live display of the waveforms (ROOT), prescaled so it does not slow the run.
@@ -23,7 +25,7 @@ electronics: one command starts a run, one file contains all of it.
 
 Requirements: a C++ compiler, [ROOT](https://root.cern), Boost
 program_options, libsndfile, PStreams, and the CAEN libraries (CAENVMELib,
-CAENComm, CAENDigitizer, CAEN FELib with its Dig2 plug-in for the V2740).
+CAENComm, CAENDigitizer, CAEN FELib with its Dig2 plug-in for the x27xx series).
 
     export CAEN_INC=/path/to/caen/include CAEN_LIB=/path/to/caen/lib
     export BOOST_INC=/usr/include BOOST_LIB=/usr/lib/x86_64-linux-gnu
@@ -38,9 +40,9 @@ of 2000 samples each:
 
     ./flamel -C 0 -C 1 -T 8000 -g 2000 -e 10000 -f run.wav
 
-The same on a V2740, for ten minutes (DC offset in percent of the range):
+The same on an x27xx board, for ten minutes (DC offset in percent of the range):
 
-    ./flamel -H v2740.example.org -C 0 -C 1 -T 8000 -D 50 -g 2000 -Q 600 -f run.wav
+    ./flamel -H digitizer.example.org -C 0 -C 1 -T 8000 -D 50 -g 2000 -Q 600 -f run.wav
 
 No hardware, no display:
 
@@ -111,7 +113,7 @@ The classes are named after characters who fit their job:
 |---|---|
 | `alchemy` | interface of the readout backends |
 | `flamel` | x7xx digitizers |
-| `stgermain` | V2740 |
+| `stgermain` | x27xx open FPGA digitizers |
 | `sibilla` | options, evoked from command line or file |
 | `giotto` | draws the waveforms |
 | `omero` | writes the story of the run to disk |
