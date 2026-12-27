@@ -174,9 +174,13 @@ void stgermain::init_buffers () {
 }
 
 void stgermain::init_metadata () {
-  aristotele_.board = 2740;
-  aristotele_.n_bits = 16;
-  aristotele_.sampling_rate = 125;
+  std::string model = get<std::string>("/par/ModelName"); // e.g. V2740B, VX2751
+  size_t digits = model.find_first_of ("0123456789");
+  if (digits == std::string::npos) ATTILA << " unknown board model: " << model;
+
+  aristotele_.board = std::stoi(model.substr (digits));
+  aristotele_.n_bits = get<int>("/par/ADC_Nbit");
+  aristotele_.sampling_rate = get<float>("/par/ADC_SamplRate"); // MHz
   aristotele_.gate_length = sibilla::evoke ()["gate-width"].as<int>();
   aristotele_.post_trigger = sibilla::evoke ()["post-trigger"].as<int>();
   aristotele_.threshold = sibilla::evoke ()["channel-threshold"].as<std::vector<int>>()[0];

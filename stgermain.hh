@@ -1,4 +1,4 @@
-// stgermain manages the alchemy of the communications with the CAEN V2740 digitizer
+// stgermain manages the alchemy of the communications with the CAEN x27xx open FPGA digitizers
 #ifndef STGERMAIN_HH
 #define STGERMAIN_HH
 
